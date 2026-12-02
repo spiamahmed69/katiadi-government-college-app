@@ -1,0 +1,7 @@
+Options -Indexes
+<FilesMatch "^(config|db|seed_data)\.php$">
+    Require all denied
+</FilesMatch>
+<Files ".htaccess">
+    Require all denied
+</Files>
