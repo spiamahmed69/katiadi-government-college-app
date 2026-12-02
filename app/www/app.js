@@ -1,6 +1,8 @@
 /* কটিয়াদি সরকারি কলেজ অ্যাপ — API থেকে লাইভ ডেটা, অফলাইনে বান্ডেল করা
    নমুনা ডেটা/ক্যাশ। প্রতিবার খোলার সময় API রিফ্রেশ হয় — অ্যাডমিনে
-   বদলালেই নতুন তথ্য আসে, অ্যাপ আবার বানাতে হয় না। */
+   বদলালেই নতুন তথ্য আসে, অ্যাপ আবার বানাতে হয় না।
+   v1.0.2: ধীর নেটওয়ার্কে অফলাইন দেখাতো বলে টাইমআউট ৯ → ৩০ সেকেন্ড,
+   প্রতিটি কলে ১ বার রিট্রাই, আর অফলাইন বারে "আবার চেষ্টা করুন" বোতাম। */
 var API_BASE = 'https://spproject.great-site.net/katiadi-government-college/api/';
 var CACHE_KEY = 'kgc_cache_v1';
 var AUTH_KEY = 'kgc_auth_v1';
@@ -26,16 +28,24 @@ function loadCache() {
 function saveCache() {
   try { localStorage.setItem(CACHE_KEY, JSON.stringify({ data: state.data, settings: state.settings, source: state.source, at: Date.now() })); } catch (e) {}
 }
-function apiFetch(path, opts) {
+function apiFetch(path, opts, attempt) {
   opts = opts || {};
+  attempt = attempt || 0;
   var ctrl = new AbortController();
-  var t = setTimeout(function () { ctrl.abort(); }, 9000);
+  var t = setTimeout(function () { ctrl.abort(); }, 30000);
   var headers = { 'Content-Type': 'application/json' };
   var auth = getAuth();
   if (auth && auth.token) headers['Authorization'] = 'Bearer ' + auth.token;
   return fetch(API_BASE + path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined, signal: ctrl.signal })
     .then(function (r) { clearTimeout(t); return r.json().then(function (j) { return { status: r.status, json: j }; }); })
-    .catch(function (e) { clearTimeout(t); throw e; });
+    .catch(function (e) {
+      clearTimeout(t);
+      if (attempt < 1) {
+        return new Promise(function (res) { setTimeout(res, 1500); })
+          .then(function () { return apiFetch(path, opts, attempt + 1); });
+      }
+      throw e;
+    });
 }
 function refreshAll() {
   var paths = ['settings', 'notices', 'routine', 'results', 'teachers', 'events', 'gallery'];
@@ -53,14 +63,26 @@ function refreshAll() {
     state.source = live ? 'live' : state.source;
     state.offline = done === 0;
     if (done > 0) saveCache();
-    setStatus(state.offline ? 'অফলাইন — সংরক্ষিত/নমুনা তথ্য দেখানো হচ্ছে' : (live ? '' : 'নমুনা তথ্য দেখানো হচ্ছে — লাইভ সার্ভারে এখনো ডেটাবেজ সংযুক্ত হয়নি'));
+    setStatus(state.offline ? 'অফলাইন — সংরক্ষিত/নমুনা তথ্য দেখানো হচ্ছে' : (live ? '' : 'নমুনা তথ্য দেখানো হচ্ছে — লাইভ সার্ভারে এখনো ডেটাবেজ সংযুক্ত হয়নি'), state.offline);
     render();
   });
 }
-function setStatus(msg) {
+function setStatus(msg, retry) {
   var bar = $('#statusBar');
   if (!msg) { bar.hidden = true; return; }
-  bar.hidden = false; bar.textContent = msg;
+  bar.hidden = false;
+  if (retry) {
+    bar.innerHTML = '';
+    bar.appendChild(document.createTextNode(msg + ' '));
+    var b = document.createElement('button');
+    b.className = 'retry-btn';
+    b.type = 'button';
+    b.textContent = 'আবার চেষ্টা করুন';
+    b.onclick = function () { refreshAll(); };
+    bar.appendChild(b);
+  } else {
+    bar.textContent = msg;
+  }
 }
 function getAuth() { try { return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (e) { return null; } }
 function setAuth(a) { if (a) localStorage.setItem(AUTH_KEY, JSON.stringify(a)); else localStorage.removeItem(AUTH_KEY); }
