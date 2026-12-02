@@ -1,0 +1,36 @@
+/* কটিয়াদি সরকারি কলেজ — অ্যাডমিন প্যানেল স্টাইল (নেভি + সোনালি) */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif; background: #F5FAFE; color: #213549; }
+.topbar { background: #0B115E; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.topbar .brand { font-weight: 700; font-size: 18px; }
+.topbar .brand span { color: #F5A623; font-size: 14px; font-weight: 400; }
+.topbar a { color: #F5A623; }
+.nav { background: #fff; border-bottom: 2px solid #F5A623; padding: 0 12px; display: flex; flex-wrap: wrap; gap: 4px; }
+.nav a { padding: 10px 12px; text-decoration: none; color: #0B115E; font-size: 14px; }
+.nav a.active { background: #F5A623; color: #0B115E; font-weight: 700; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 20px; }
+h1 { color: #0B115E; font-size: 24px; }
+h2 { color: #0B115E; font-size: 19px; }
+.warn { background: #FEF3C7; border: 1px solid #F5A623; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+.imgbb-note { background: #E8F0FE; border: 1px solid #B9D2F5; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+.msg { padding: 10px 12px; border-radius: 8px; }
+.msg.ok { background: #DCFCE7; color: #14532D; }
+.msg.error { background: #FEE2E2; color: #7F1D1D; }
+.btn { display: inline-block; padding: 9px 16px; border-radius: 8px; background: #E5E7EB; color: #213549; text-decoration: none; border: none; cursor: pointer; font-size: 15px; }
+.btn.gold { background: #F5A623; color: #0B115E; font-weight: 700; }
+.tbl { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+.tbl th, .tbl td { border: 1px solid #DCE6F2; padding: 8px; text-align: left; vertical-align: top; }
+.tbl th { background: #0B115E; color: #fff; }
+.tbl a { color: #0B115E; }
+.form { background: #fff; padding: 18px; border-radius: 10px; display: grid; gap: 14px; max-width: 640px; }
+.form label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.form input, .form textarea, .form select { padding: 10px; border: 1px solid #B9C6D8; border-radius: 8px; font-size: 15px; font-family: inherit; width: 100%; }
+.form small { font-weight: 400; color: #5A647A; }
+.thumb-note { font-weight: 400; color: #5A647A; font-size: 13px; word-break: break-all; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.card { background: #fff; border: 1px solid #DCE6F2; border-top: 4px solid #F5A623; border-radius: 10px; padding: 16px; }
+.card b { font-size: 30px; color: #0B115E; display: block; }
+.card span { color: #5A647A; }
+.login-box { max-width: 420px; margin: 60px auto; background: #fff; padding: 28px; border-radius: 12px; border-top: 5px solid #F5A623; }
+.login-box h1 { text-align: center; }
+.foot { text-align: center; color: #5A647A; font-size: 13px; padding: 20px; }
