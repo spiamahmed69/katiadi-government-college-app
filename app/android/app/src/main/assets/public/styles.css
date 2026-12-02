@@ -1,0 +1,58 @@
+/* কটিয়াদি সরকারি কলেজ অ্যাপ — নেভি #0B115E + সোনালি #F5A623, মোবাইল-ফার্স্ট */
+* { box-sizing: border-box; }
+:root { --navy: #0B115E; --gold: #F5A623; --ink: #213549; --muted: #5A647A; --bg: #F5FAFE; --card: #fff; --line: #DCE6F2; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", system-ui, sans-serif; background: var(--bg); color: var(--ink); padding-bottom: 76px; }
+.appbar { background: var(--navy); color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 10; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand h1 { font-size: 18px; margin: 0; line-height: 1.25; }
+.brand p { margin: 2px 0 0; font-size: 12px; color: #C7D2F5; }
+.icon-btn { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #fff; border-radius: 10px; padding: 8px; cursor: pointer; flex-shrink: 0; }
+.status { padding: 8px 16px; font-size: 13px; text-align: center; background: #FEF3C7; color: #7C4A03; border-bottom: 1px solid var(--gold); }
+#view { padding: 16px; max-width: 720px; margin: 0 auto; }
+.hero { background: linear-gradient(135deg, var(--navy), #1B2A8A); color: #fff; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+.hero h2 { margin: 0 0 6px; font-size: 22px; }
+.hero p { margin: 0; color: #D7DEFA; font-size: 14px; }
+.hero .hero-img { width: 100%; border-radius: 10px; margin-top: 12px; display: block; }
+.urgent { background: #FEF3C7; border: 1px solid var(--gold); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.card h3 { margin: 0 0 6px; color: var(--navy); font-size: 17px; }
+.card p { margin: 4px 0; font-size: 14px; }
+.meta { color: var(--muted); font-size: 13px; }
+.badge { display: inline-block; background: #FEF3C7; color: #7C4A03; border: 1px solid var(--gold); border-radius: 20px; padding: 1px 9px; font-size: 12px; margin-left: 6px; }
+.badge.live { background: #DCFCE7; color: #14532D; border-color: #86EFAC; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 12px; text-align: center; cursor: pointer; }
+.tile svg { display: block; margin: 0 auto 8px; }
+.tile span { font-size: 14px; font-weight: 600; color: var(--navy); }
+.btn { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 700; border: none; border-radius: 10px; padding: 11px 18px; font-size: 15px; cursor: pointer; text-decoration: none; font-family: inherit; }
+.btn.ghost { background: #E5E7EB; color: var(--ink); }
+.btn.danger { background: #FEE2E2; color: #7F1D1D; }
+.btn.block { width: 100%; text-align: center; }
+input, select, textarea { width: 100%; padding: 11px; border: 1px solid #B9C6D8; border-radius: 10px; font-size: 15px; font-family: inherit; margin: 6px 0 12px; background: #fff; }
+label { font-size: 14px; font-weight: 600; }
+.form { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.form h3 { margin-top: 0; color: var(--navy); }
+table.tbl { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+.tbl th, .tbl td { border: 1px solid var(--line); padding: 8px; text-align: left; }
+.tbl th { background: var(--navy); color: #fff; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--navy); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; flex-shrink: 0; }
+.teacher { display: flex; gap: 12px; align-items: flex-start; }
+.teacher img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gitem { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.gitem img { width: 100%; height: 120px; object-fit: cover; display: block; }
+.gitem .ph { height: 120px; background: linear-gradient(135deg, #0B115E, #2A3AA8); display: flex; align-items: center; justify-content: center; color: #F5A623; }
+.gitem p { margin: 0; padding: 10px; font-size: 13px; }
+.bottomnav { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); display: flex; z-index: 10; padding-bottom: env(safe-area-inset-bottom); }
+.bottomnav button { flex: 1; background: none; border: none; padding: 9px 2px 8px; font-family: inherit; font-size: 12px; color: var(--muted); cursor: pointer; }
+.bottomnav button svg { display: block; margin: 0 auto 3px; }
+.bottomnav button.active { color: var(--navy); font-weight: 700; }
+.bottomnav button.active svg { stroke: var(--gold); }
+.empty { text-align: center; color: var(--muted); padding: 28px 10px; font-size: 14px; }
+.err { background: #FEE2E2; color: #7F1D1D; border-radius: 10px; padding: 12px; font-size: 14px; margin-bottom: 12px; }
+.ok { background: #DCFCE7; color: #14532D; border-radius: 10px; padding: 12px; font-size: 14px; margin-bottom: 12px; }
+.checkrow { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.checkrow input { width: auto; margin: 0; }
+footer.foot { text-align: center; color: var(--muted); font-size: 12px; padding: 16px; }
+@media (min-width: 640px) { .brand h1 { font-size: 21px; } }
