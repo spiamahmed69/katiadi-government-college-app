@@ -1,0 +1,9 @@
+{
+	"appId": "bd.edu.katiadicollege.app",
+	"appName": "কটিয়াদি সরকারি কলেজ",
+	"webDir": "www",
+	"androidScheme": "https",
+	"server": {
+		"androidScheme": "https"
+	}
+}
