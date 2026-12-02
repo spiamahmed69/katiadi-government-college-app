@@ -1,0 +1,1 @@
+{"dependencies":{"@capacitor/android":"^6.2.0","@capacitor/app":"^6.0.0","@capacitor/core":"^6.2.0"},"description":"কটিয়াদি সরকারি কলেজ — Android অ্যাপ (Capacitor)","devDependencies":{"@capacitor/cli":"^6.2.0"},"name":"katiadi-government-college-app","private":true,"scripts":{"sync":"npx cap sync"},"version":"1.0.0"}
